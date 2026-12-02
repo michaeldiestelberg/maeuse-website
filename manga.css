@@ -824,3 +824,23 @@ html:not(.manga-js) .manga-spread {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Volume 1.6 keeps the dialogue live so it follows the reader’s language. */
+.manga-v16-panel { position: relative; }
+.manga-v16-panel picture { display: block; height: 100%; }
+.manga-v16-panel figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  max-width: 100%;
+  padding: 3px 6px;
+  background: #fff;
+  color: #17140e;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  font: 800 clamp(12px, 1.05vw, 16px)/1.2 system-ui, sans-serif;
+}
+@media (max-width: 760px) {
+  .manga-panels:has(.manga-v16-panel) { grid-template-columns: 1fr; }
+  .manga-panel.manga-v16-panel { width: 100%; }
+}
